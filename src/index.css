@@ -1,0 +1,49 @@
+/* 
+OLA TA XRWMATA EGINAN GENERATED APO CLAUDE. THA TO DEIS NA TO FEROUME EKEI POU THELOUME
+========================================
+   ΧΡΩΜΑΤΑ ΤΗΣ ΕΤΑΙΡΙΑΣ (CSS Variables)
+   Τα ορίζουμε ΜΙΑ φορά εδώ και τα
+   χρησιμοποιούμε παντού με var(--...)
+   ======================================== */
+:root {
+  --orange: #e8763c;        /* κύριο πορτοκαλί (φόντο hero) */
+  --orange-dark: #d05f22;   /* πιο σκούρο πορτοκαλί (κουμπιά) */
+  --navy: #1e3a5f;          /* μπλε σκούρο (τίτλοι, navbar text) */
+  --white: #ffffff;
+  --gray-text: #6b7280;     /* γκρι για μικρά κείμενα στις κάρτες */
+  --cream: #fdf6ef;         /* ανοιχτό φόντο για τις κάρτες */
+}
+
+/* Reset - μηδενίζουμε τα default του browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background-color: var(--orange);
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* Κουμπί που χρησιμοποιείται σε πολλά σημεία */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: var(--orange-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--navy);
+}
