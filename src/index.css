@@ -1,20 +1,55 @@
-/* 
-OLA TA XRWMATA EGINAN GENERATED APO CLAUDE. THA TO DEIS NA TO FEROUME EKEI POU THELOUME
-========================================
+/* ========================================
    ΧΡΩΜΑΤΑ ΤΗΣ ΕΤΑΙΡΙΑΣ (CSS Variables)
-   Τα ορίζουμε ΜΙΑ φορά εδώ και τα
-   χρησιμοποιούμε παντού με var(--...)
    ======================================== */
 :root {
-  --orange: #e8763c;        /* κύριο πορτοκαλί (φόντο hero) */
-  --orange-dark: #d05f22;   /* πιο σκούρο πορτοκαλί (κουμπιά) */
-  --navy: #1e3a5f;          /* μπλε σκούρο (τίτλοι, navbar text) */
-  --white: #ffffff;
-  --gray-text: #6b7280;     /* γκρι για μικρά κείμενα στις κάρτες */
-  --cream: #fdf6ef;         /* ανοιχτό φόντο για τις κάρτες */
+  /*  Πορτοκαλί --- */
+  --amber-50:  #fdf3ea;
+  --amber-100: #f9dcc4;
+  --amber-300: #f0a361;
+  --amber-500: #e8763c;   
+  --amber-600: #d05f22;   
+  --amber-700: #ab4c17;
+
+  /* --- Steel Navy / Μπλε  --- */
+  --navy-900: #142a44;    
+  --navy-700: #1e3a5f;    
+  --navy-500: #34506e;    
+  --navy-300: #7488a0;
+
+  /* --- Concrete: Ουδέτερα greys  --- */
+  --cream:     #fdf6ef;   
+  --sand:      #f3ece2;   
+  --gray-100:  #e7e1d8;   
+  --gray-300:  #c9c1b6;
+  --gray-500:  #8a8177;   
+  --gray-700:  #57534e;   
+  --charcoal:  #2c2a28;   
+  --white:     #ffffff;
+  --black:     #14110f;
+
+  --success: #2e7d5b;     
+  --warning: #e0a52c;     
+  --danger:  #c0453b;     
+
+  --color-bg:       var(--cream);
+  --color-surface:  var(--white);
+  --color-primary:  var(--amber-500);
+  --color-secondary:var(--navy-700);
+  --color-heading:  var(--navy-900);
+  --color-text:     var(--gray-700);
+  --color-muted:    var(--gray-500);
+  --color-border:   var(--gray-100);
+
+  --shadow-sm: 0 2px 8px rgba(20, 42, 68, 0.08);
+  --shadow-md: 0 8px 20px rgba(20, 42, 68, 0.12);
+  --shadow-lg: 0 16px 40px rgba(20, 42, 68, 0.18);
+
+  --orange:      var(--amber-500);
+  --orange-dark: var(--amber-600);
+  --navy:        var(--navy-700);
+  --gray-text:   var(--gray-500);
 }
 
-/* Reset - μηδενίζουμε τα default του browser */
 * {
   margin: 0;
   padding: 0;

@@ -1,0 +1,124 @@
+.whyus {
+  background-color: var(--navy);
+  padding: 90px 60px;
+  color: var(--white);
+}
+
+.whyus-header {
+  max-width: 560px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.whyus-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-300);
+  margin-bottom: 14px;
+}
+
+.whyus-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.whyus-reasons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto 72px;
+}
+
+.whyus-reason {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 26px 22px;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.whyus-reason:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(232, 118, 60, 0.4);
+  transform: translateY(-3px);
+}
+
+.whyus-reason-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: rgba(232, 118, 60, 0.15);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.whyus-reason-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.whyus-reason-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.whyus-cta {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.whyus-cta-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.whyus-cta-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.whyus-cta .btn:hover {
+  background-color: var(--amber-500);
+}
+
+@media (max-width: 900px) {
+  .whyus {
+    padding: 64px 24px;
+  }
+
+  .whyus-reasons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .whyus-cta {
+    padding-top: 40px;
+  }
+
+  .whyus-cta-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .whyus-reasons {
+    grid-template-columns: 1fr;
+  }
+}
