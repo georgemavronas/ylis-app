@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../styles/WhyUs.css";
 
 const reasons = [
@@ -47,9 +48,9 @@ function WhyUs() {
           Πείτε μας λίγα λόγια για το έργο σας και θα επικοινωνήσουμε άμεσα
           μαζί σας.
         </p>
-        <a href="#contact" className="btn">
+        <Link to="/contact" className="btn">
           Ζήτησε προσφορά
-        </a>
+        </Link>
       </div>
     </section>
   );

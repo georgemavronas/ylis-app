@@ -1,21 +1,22 @@
+import { Link } from "react-router-dom";
 import "../styles/Footer.css";
 
 const footerColumns = [
   {
     heading: "Υπηρεσίες",
     links: [
-      { label: "Υπηρεσία #1", href: "" },
-      { label: "Υπηρεσία #2", href: "" },
-      { label: "Υπηρεσία #3", href: "" },
-      { label: "Υπηρεσία #4", href: "" },
+      { label: "Υπηρεσία #1", to: "/#services" },
+      { label: "Υπηρεσία #2", to: "/#services" },
+      { label: "Υπηρεσία #3", to: "/#services" },
+      { label: "Υπηρεσία #4", to: "/#services" },
     ],
   },
   {
     heading: "Εταιρία",
     links: [
-      { label: "Σχετικά", href: "" },
-      { label: "Υπηρεσίες", href: "" },
-      { label: "Επικοινωνία", href: "" },
+      { label: "Σχετικά", to: "/#about" },
+      { label: "Υπηρεσίες", to: "/#services" },
+      { label: "Επικοινωνία", to: "/contact" },
     ],
   },
 ];
@@ -55,7 +56,7 @@ function Footer() {
             <ul>
               {column.links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link to={link.to}>{link.label}</Link>
                 </li>
               ))}
             </ul>

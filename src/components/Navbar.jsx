@@ -1,7 +1,12 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 
-const navLinks = ["About", "Services", "Contact"];
+const navLinks = [
+  { label: "Σχετικά με εμάς", to: "/#about" },
+  { label: "Υπηρεσίες", to: "/#services" },
+  { label: "Επικοινωνία", to: "/contact" },
+];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -9,21 +14,21 @@ function Navbar() {
   return (
     <header className="navbar">
       {/* Logo */}
-      <a href="#top" className="navbar-logo">
+      <Link to="/" className="navbar-logo">
         <span className="navbar-logo-icon">▲</span>
         <span className="navbar-logo-text">YLIS</span>
-      </a>
+      </Link>
 
       <nav className={menuOpen ? "navbar-links open" : "navbar-links"}>
         {navLinks.map((link) => (
-          <a
-            key={link}
-            href={"#" + link.toLowerCase()}
+          <Link
+            key={link.label}
+            to={link.to}
             className="navbar-link"
-            onClick={() => setMenuOpen(false)} 
+            onClick={() => setMenuOpen(false)}
           >
-            {link}
-          </a>
+            {link.label}
+          </Link>
         ))}
       </nav>
 
