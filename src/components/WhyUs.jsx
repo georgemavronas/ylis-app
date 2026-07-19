@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "../styles/WhyUs.css";
 
-const reasons = [
+const pageReasons = [
   {
     icon: "🛡️",
     title: "logos 1",
@@ -24,7 +24,29 @@ const reasons = [
   },
 ];
 
-function WhyUs() {
+const homeReasons = [
+  {
+    title: "Τεχνογνωσία σε κάθε φάση του έργου",
+    text: "Από τη μελέτη και την αδειοδότηση έως την κατασκευή και την παράδοση, καλύπτουμε ολόκληρο τον κύκλο του έργου με ένα έμπειρο τεχνικό επιτελείο.",
+  },
+  {
+    title: "Ποιότητα, ασφάλεια και συμμόρφωση",
+    text: "Κάθε κατασκευή ελέγχεται συστηματικά ώστε να πληροί τις ισχύουσες προδιαγραφές ποιότητας, ασφάλειας και τη σχετική νομοθεσία.",
+  },
+  {
+    title: "Συνέπεια σε χρόνο και κόστος",
+    text: "Οργανωμένη διοίκηση έργου με σαφές χρονοδιάγραμμα και προϋπολογισμό, ώστε το έργο σας να προχωρά χωρίς εκπλήξεις.",
+  },
+  {
+    title: "Υποστήριξη από την πώληση έως την παράδοση",
+    text: "Σας συνοδεύουμε από την αναζήτηση ή την πώληση του ακινήτου έως την ολοκλήρωση της κατασκευής, με ουσιαστική επικοινωνία σε κάθε βήμα.",
+  },
+];
+
+function WhyUs({ variant = "page" }) {
+  const isHome = variant === "home";
+  const reasons = isHome ? homeReasons : pageReasons;
+
   return (
     <section className="whyus" id="about">
       <div className="whyus-header">
@@ -34,8 +56,11 @@ function WhyUs() {
 
       <div className="whyus-reasons">
         {reasons.map((reason) => (
-          <div className="whyus-reason" key={reason.title}>
-            <div className="whyus-reason-icon">{reason.icon}</div>
+          <div
+            className={isHome ? "whyus-reason whyus-reason--plain" : "whyus-reason"}
+            key={reason.title}
+          >
+            {!isHome && <div className="whyus-reason-icon">{reason.icon}</div>}
             <h3 className="whyus-reason-title">{reason.title}</h3>
             <p className="whyus-reason-text">{reason.text}</p>
           </div>

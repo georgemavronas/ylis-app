@@ -19,16 +19,9 @@
   text-decoration: none;
 }
 
-.navbar-logo-icon {
-  color: var(--orange);
-  font-size: 18px;
-}
-
-.navbar-logo-text {
-  color: var(--navy);
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 3px;
+.navbar-logo-img {
+  height: 40px;
+  width: auto;
 }
 
 /* --- Links --- */

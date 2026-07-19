@@ -1,0 +1,42 @@
+.scroll-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--amber-600);
+  border: 1px solid rgba(232, 118, 60, 0.3);
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+  animation: scrollArrowBounce 1.8s infinite;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-arrow:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-50%) scale(1.08);
+  animation-play-state: paused;
+}
+
+@keyframes scrollArrowBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+@media (max-width: 900px) {
+  .scroll-arrow {
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}

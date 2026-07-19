@@ -56,6 +56,17 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+@media (max-width: 900px) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
 body {
   font-family: "Poppins", "Segoe UI", Arial, sans-serif;
   background-color: var(--orange);

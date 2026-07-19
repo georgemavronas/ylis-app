@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
+import Services from "./components/Services";
+import WhyUs from "./components/WhyUs";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import "./index.css";
@@ -11,6 +13,8 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/about" element={<WhyUs />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />

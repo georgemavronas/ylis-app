@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 
 const navLinks = [
-  { label: "Σχετικά με εμάς", to: "/#about" },
-  { label: "Υπηρεσίες", to: "/#services" },
+  { label: "Σχετικά με εμάς", to: "/about" },
+  { label: "Υπηρεσίες", to: "/services" },
   { label: "Επικοινωνία", to: "/contact" },
 ];
 
@@ -15,8 +15,7 @@ function Navbar() {
     <header className="navbar">
       {/* Logo */}
       <Link to="/" className="navbar-logo">
-        <span className="navbar-logo-icon">▲</span>
-        <span className="navbar-logo-text">YLIS</span>
+        <img src="/logo.png" alt="YLIS" className="navbar-logo-img" />
       </Link>
 
       <nav className={menuOpen ? "navbar-links open" : "navbar-links"}>

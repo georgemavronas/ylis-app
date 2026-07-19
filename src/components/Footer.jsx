@@ -5,17 +5,18 @@ const footerColumns = [
   {
     heading: "Υπηρεσίες",
     links: [
-      { label: "Υπηρεσία #1", to: "/#services" },
-      { label: "Υπηρεσία #2", to: "/#services" },
-      { label: "Υπηρεσία #3", to: "/#services" },
-      { label: "Υπηρεσία #4", to: "/#services" },
+      { label: "Πώληση Ακινήτων", to: "/services" },
+      { label: "Ποιότητα, Ασφάλεια και Κανονιστική Συμμόρφωση Έργων", to: "/services" },
+      { label: "Διοίκηση και Διαχείριση Τεχνικών Έργων", to: "/services" },
+      { label: "Τεχνικός Σχεδιασμός, Μελέτες και Αδειοδοτήσεις", to: "/services" },
+      { label: "Κατασκευή και Ανάπτυξη Ακινήτων", to: "/services" },
     ],
   },
   {
     heading: "Εταιρία",
     links: [
-      { label: "Σχετικά", to: "/#about" },
-      { label: "Υπηρεσίες", to: "/#services" },
+      { label: "Σχετικά", to: "/about" },
+      { label: "Υπηρεσίες", to: "/services" },
       { label: "Επικοινωνία", to: "/contact" },
     ],
   },
@@ -31,11 +32,11 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <span className="footer-logo">
-            <span className="footer-logo-icon">▲</span>YLIS
+          <span className="footer-logo-badge">
+            <img src="/logo.png" alt="YLIS" className="footer-logo" />
           </span>
           <p className="footer-tagline">
             Χτίζουμε κτίρια και υποδομές με ακρίβεια, αξιοπιστία και σεβασμό
