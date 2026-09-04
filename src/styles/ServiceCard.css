@@ -1,56 +1,99 @@
 .service-card {
   position: relative;
-  flex: 1 1 300px;
-  min-width: 0;
-  max-width: 360px;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  min-height: clamp(88px, 8vw, 112px);
+  padding: clamp(1.25rem, 2.2vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem);
   background-color: var(--white);
   border: 1px solid var(--gray-100);
-  border-top: 4px solid var(--amber-500);
-  border-radius: 16px;
-  padding: clamp(1rem, 2.2vw, 1.5rem) clamp(1.125rem, 2.4vw, 1.625rem);
-  box-shadow: var(--shadow-sm);
-  counter-increment: service;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-left: 5px solid var(--navy-700);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
 }
 
 @media (hover: hover) {
   .service-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-md);
+    border-left-color: var(--amber-500);
+  }
+
+  .service-card:hover .service-card-arrow {
+    background-color: var(--navy-900);
+    color: var(--white);
+    transform: translateX(3px);
   }
 }
 
-.service-card::before {
-  content: counter(service, decimal-leading-zero);
-  display: inline-block;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+.service-card:focus-visible {
+  outline: 3px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+.service-card-number {
+  flex-shrink: 0;
+  min-width: 2.25rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 800;
   color: var(--amber-600);
-  background-color: var(--amber-50);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
+}
+
+.service-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .service-card-title {
-  color: var(--navy);
   font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.3;
-  margin-bottom: 8px;
+  color: var(--navy);
 }
 
 .service-card-text {
-  color: var(--gray-text);
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: 1.55;
+  color: var(--gray-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
+.service-card-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--amber-50);
+  color: var(--amber-600);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Στενές οθόνες: η οριζόντια σειρά δεν χωράει πια άνετα τίτλο + κείμενο +
+   βελάκι στο ίδιο ύψος — γυρνάει σε κάθετη στοίβα, όπως πριν. */
 @media (max-width: 600px) {
   .service-card {
-    flex: 1 1 auto;
-    max-width: none;
-    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 0;
+    padding-bottom: clamp(3rem, 9vw, 3.5rem);
+  }
+
+  .service-card-arrow {
+    position: absolute;
+    right: clamp(1rem, 4vw, 1.5rem);
+    bottom: clamp(1rem, 4vw, 1.5rem);
   }
 }

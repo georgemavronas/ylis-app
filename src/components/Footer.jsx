@@ -1,16 +1,14 @@
 import { Link } from "react-router-dom";
+import { services } from "../data/services";
 import "../styles/Footer.css";
 
 const footerColumns = [
   {
     heading: "Υπηρεσίες",
-    links: [
-      { label: "Πώληση Ακινήτων", to: "/services" },
-      { label: "Ποιότητα, Ασφάλεια και Κανονιστική Συμμόρφωση Έργων", to: "/services" },
-      { label: "Διοίκηση και Διαχείριση Τεχνικών Έργων", to: "/services" },
-      { label: "Τεχνικός Σχεδιασμός, Μελέτες και Αδειοδοτήσεις", to: "/services" },
-      { label: "Κατασκευή και Ανάπτυξη Ακινήτων", to: "/services" },
-    ],
+    links: services.map((service) => ({
+      label: service.title,
+      to: `/services/${service.slug}`,
+    })),
   },
   {
     heading: "Εταιρία",

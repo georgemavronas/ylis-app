@@ -1,0 +1,87 @@
+import { useEffect } from "react";
+import { useParams, Link, Navigate } from "react-router-dom";
+import { services } from "../data/services";
+import "../styles/ServiceDetail.css";
+
+function ServiceDetail() {
+  const { slug } = useParams();
+  const index = services.findIndex((item) => item.slug === slug);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [slug]);
+
+  if (index === -1) {
+    return <Navigate to="/services" replace />;
+  }
+
+  const service = services[index];
+  const prev = services[(index - 1 + services.length) % services.length];
+  const next = services[(index + 1) % services.length];
+
+  return (
+    <>
+      <section className="sd-hero">
+        <div className="sd-hero-inner">
+          <Link to="/services" className="sd-back">
+            ← Όλες οι υπηρεσίες
+          </Link>
+          <p className="sd-eyebrow">
+            Υπηρεσία {String(index + 1).padStart(2, "0")}
+          </p>
+          <h1 className="sd-title">{service.title}</h1>
+          <p className="sd-intro">{service.longIntro}</p>
+          <Link to="/contact" className="sd-cta">
+            Ζήτησε προσφορά
+          </Link>
+        </div>
+      </section>
+
+      <section className="sd-features">
+        <div className="sd-inner">
+          <h2 className="sd-heading">Τι περιλαμβάνει</h2>
+          <div className="sd-grid">
+            {service.features.map((feature) => (
+              <div className="sd-feature" key={feature.title}>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sd-process">
+        <div className="sd-inner">
+          <h2 className="sd-heading">Πώς δουλεύουμε</h2>
+          <ol className="sd-steps">
+            {service.process.map((step, stepIndex) => (
+              <li className="sd-step" key={step.title}>
+                <span className="sd-step-num">
+                  {String(stepIndex + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <nav className="sd-nav" aria-label="Πλοήγηση υπηρεσιών">
+        <Link to={`/services/${prev.slug}`} className="sd-nav-link sd-prev">
+          <span>← Προηγούμενη</span>
+          <strong>{prev.title}</strong>
+        </Link>
+        <Link to={`/services/${next.slug}`} className="sd-nav-link sd-next">
+          <span>Επόμενη →</span>
+          <strong>{next.title}</strong>
+        </Link>
+      </nav>
+    </>
+  );
+}
+
+export default ServiceDetail;

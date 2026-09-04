@@ -61,30 +61,16 @@
 .services-grid {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(0.875rem, 1.8vw, 1.5rem);
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.6vw, 1.125rem);
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  counter-reset: service;
 }
 
-@media (min-width: 1600px) {
-  .services-grid {
-    max-width: 1280px;
-  }
-}
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .services {
     min-height: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .services-grid {
-    flex-direction: column;
-    align-items: stretch;
   }
 }
