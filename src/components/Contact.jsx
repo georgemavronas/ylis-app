@@ -14,8 +14,8 @@ function Contact() {
         <p className="contact-eyebrow">Επικοινωνία</p>
         <h1 className="contact-title">Ας μιλήσουμε για το έργο σας</h1>
         <p className="contact-subtitle">
-          Καλέστε μας, στείλτε μας email ή περάστε από τα γραφεία μας —
-          είμαστε εδώ για να σας βοηθήσουμε.
+          Καλέστε μας, στείλτε μας email ή επισκεφτείτε μας στο γραφείο.
+          Είμαστε εδώ για να σας βοηθήσουμε.
         </p>
       </section>
 
