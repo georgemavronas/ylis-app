@@ -6,17 +6,20 @@ import WhyUs from "./components/WhyUs";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import "./index.css";
+import "./App.css";
 
 function App() {
   return (
     <div className="app">
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/about" element={<WhyUs />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/about" element={<WhyUs />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

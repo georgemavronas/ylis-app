@@ -6,30 +6,30 @@
   --amber-50:  #fdf3ea;
   --amber-100: #f9dcc4;
   --amber-300: #f0a361;
-  --amber-500: #e8763c;   
-  --amber-600: #d05f22;   
+  --amber-500: #e8763c;
+  --amber-600: #d05f22;
   --amber-700: #ab4c17;
 
   /* --- Steel Navy / Μπλε  --- */
-  --navy-900: #142a44;    
-  --navy-700: #1e3a5f;    
-  --navy-500: #34506e;    
+  --navy-900: #142a44;
+  --navy-700: #1e3a5f;
+  --navy-500: #34506e;
   --navy-300: #7488a0;
 
   /* --- Concrete: Ουδέτερα greys  --- */
-  --cream:     #fdf6ef;   
-  --sand:      #f3ece2;   
-  --gray-100:  #e7e1d8;   
+  --cream:     #fdf6ef;
+  --sand:      #f3ece2;
+  --gray-100:  #e7e1d8;
   --gray-300:  #c9c1b6;
-  --gray-500:  #8a8177;   
-  --gray-700:  #57534e;   
-  --charcoal:  #2c2a28;   
+  --gray-500:  #8a8177;
+  --gray-700:  #57534e;
+  --charcoal:  #2c2a28;
   --white:     #ffffff;
   --black:     #14110f;
 
-  --success: #2e7d5b;     
-  --warning: #e0a52c;     
-  --danger:  #c0453b;     
+  --success: #2e7d5b;
+  --warning: #e0a52c;
+  --danger:  #c0453b;
 
   --color-bg:       var(--cream);
   --color-surface:  var(--white);
@@ -48,6 +48,81 @@
   --orange-dark: var(--amber-600);
   --navy:        var(--navy-700);
   --gray-text:   var(--gray-500);
+
+  /* ========================================
+     RESPONSIVE LAYOUT TOKENS
+     Ένα σημείο ελέγχου για όλα τα breakpoints.
+     ======================================== */
+
+  /* Ύψος navbar — το χρησιμοποιούν hero/services/anchors */
+  --nav-h: 72px;
+
+  /* Οριζόντιο padding σελίδας: 20px σε κινητά -> 60px σε desktop */
+  --page-x: clamp(1.25rem, 4.5vw, 3.75rem);
+
+  /* Κατακόρυφο padding ενότητας */
+  --section-y: clamp(3rem, 6vw, 5rem);
+
+  /* Μέγιστα πλάτη περιεχομένου (για μεγάλες οθόνες) */
+  --container: 1180px;
+  --container-wide: 1440px;
+  --container-narrow: 720px;
+
+  /* Αποστάσεις πλέγματος */
+  --gap-sm: clamp(0.75rem, 1.2vw, 1rem);
+  --gap:    clamp(1rem, 1.8vw, 1.5rem);
+  --gap-lg: clamp(1.5rem, 3vw, 3rem);
+
+  /* ---- Fluid τυπογραφία: κλιμακώνεται ομαλά με το viewport ---- */
+  --fs-eyebrow: clamp(0.6875rem, 0.66rem + 0.15vw, 0.8125rem);
+  --fs-xs:      clamp(0.75rem, 0.72rem + 0.16vw, 0.875rem);
+  --fs-sm:      clamp(0.8125rem, 0.78rem + 0.18vw, 0.9375rem);
+  --fs-base:    clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
+  --fs-md:      clamp(0.9375rem, 0.89rem + 0.24vw, 1.0625rem);
+  --fs-lg:      clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  --fs-h3:      clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-h2:      clamp(1.625rem, 1.25rem + 1.9vw, 2.5rem);
+  --fs-h1:      clamp(2rem, 1.35rem + 3.1vw, 3.5rem);
+
+  /* Ελάχιστο μέγεθος στόχου αφής (WCAG) */
+  --tap: 44px;
+}
+
+/* Πιο ψηλή navbar στις πολύ μεγάλες οθόνες */
+@media (min-width: 1600px) {
+  :root {
+    --nav-h: 84px;
+    --container: 1320px;
+    --container-wide: 1600px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --container: 1480px;
+    --container-wide: 1800px;
+  }
+}
+
+/* Πιο χαμηλή navbar σε tablet / κινητά */
+@media (max-width: 992px) {
+  :root {
+    --nav-h: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-h: 58px;
+  }
+}
+
+/* Κινητά σε landscape: λιγότερο κατακόρυφο κενό */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --nav-h: 56px;
+    --section-y: clamp(2rem, 8vh, 3rem);
+  }
 }
 
 * {
@@ -59,6 +134,11 @@
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
+  /* Τα anchors (#services, #about) να μη κρύβονται κάτω απ' τη navbar */
+  scroll-padding-top: var(--nav-h);
+  /* Να μην μεγαλώνει μόνο του το κείμενο σε iOS landscape */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 @media (max-width: 900px) {
@@ -67,29 +147,96 @@ html {
   }
 }
 
+/* Το snap ενοχλεί και σε κοντές οθόνες (laptop σε landscape κινητό) */
+@media (max-height: 700px) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
 body {
   font-family: "Poppins", "Segoe UI", Arial, sans-serif;
   background-color: var(--orange);
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Καμία οριζόντια κύλιση σε καμία συσκευή */
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(20, 42, 68, 0.12);
 }
 
-.app {
-  min-height: 100vh;
+/* Media να μη ξεπερνούν ποτέ το container τους */
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* Μεγάλες λέξεις (emails, URLs) να σπάνε αντί να προκαλούν overflow */
+h1, h2, h3, h4, p, a, li {
+  overflow-wrap: break-word;
+}
+
+/* Ορατό focus για πλοήγηση με πληκτρολόγιο */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--amber-500);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Κουμπί που χρησιμοποιείται σε πολλά σημεία */
 .btn {
-  display: inline-block;
-  padding: 12px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.75rem clamp(1.25rem, 3vw, 1.75rem);
   background-color: var(--orange-dark);
   color: var(--white);
   border: none;
   border-radius: 6px;
-  font-size: 15px;
+  font-family: inherit;
+  font-size: var(--fs-sm);
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.btn:hover {
-  background-color: var(--navy);
+@media (hover: hover) {
+  .btn:hover {
+    background-color: var(--navy);
+  }
+}
+
+/* Σε πολύ στενές οθόνες το κουμπί πιάνει όλο το πλάτος */
+@media (max-width: 400px) {
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Σεβασμός στη ρύθμιση "λιγότερη κίνηση" του συστήματος */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
