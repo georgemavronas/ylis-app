@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
 import "../styles/ServiceCard.css";
 
-function ServiceCard({ service, index }) {
+function ServiceCard({ service, index, compact = false }) {
+  if (compact) {
+    return (
+      <Link to={`/services/${service.slug}`} className="service-tile">
+        <h3 className="service-tile-title">{service.title}</h3>
+      </Link>
+    );
+  }
+
   return (
     <Link to={`/services/${service.slug}`} className="service-card">
       <span className="service-card-number">

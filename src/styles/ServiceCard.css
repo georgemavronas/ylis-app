@@ -80,6 +80,45 @@
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+/* Τετράγωνο τετράκι για γρήγορη προεπισκόπηση στην αρχική σελίδα:
+   μόνο η ονομασία της υπηρεσίας. */
+.service-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  padding: 1rem;
+  background-color: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 14px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .service-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--amber-500);
+  }
+}
+
+.service-tile:focus-visible {
+  outline: 3px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+.service-tile-title {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
 /* Στενές οθόνες: η οριζόντια σειρά δεν χωράει πια άνετα τίτλο + κείμενο +
    βελάκι στο ίδιο ύψος — γυρνάει σε κάθετη στοίβα, όπως πριν. */
 @media (max-width: 600px) {

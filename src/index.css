@@ -134,8 +134,11 @@
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
-  /* Τα anchors (#services, #about) να μη κρύβονται κάτω απ' τη navbar */
-  scroll-padding-top: var(--nav-h);
+  /* Το offset για τη navbar δίνεται μέσω scroll-margin-top σε κάθε section
+     (.hero/.services/.whyus). Αν προστεθεί κι εδώ scroll-padding-top με την
+     ίδια τιμή, τα δύο offsets αθροίζονται κάτω από scroll-snap και το scroll
+     σταματά νωρίτερα απ' όσο πρέπει, αφήνοντας το προηγούμενο section να
+     προεξέχει κάτω απ' τη navbar. */
   /* Να μην μεγαλώνει μόνο του το κείμενο σε iOS landscape */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

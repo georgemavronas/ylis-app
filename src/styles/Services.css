@@ -68,6 +68,38 @@
   margin-inline: auto;
 }
 
+.services-grid--compact {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  gap: clamp(0.625rem, 1.4vw, 1rem);
+}
+
+/* Σκόπιμα άλματα στηλών (5 -> 3 -> 2 -> 1) αντί για auto-fit, ώστε οι 5
+   κάρτες να σπάνε πάντα σε 3 πάνω / 2 κάτω και όχι σε άσχημο 4 πάνω / 1 κάτω. */
+@media (max-width: 900px) {
+  .services-grid--compact {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .services-grid--compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .services-grid--compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.services-cta {
+  position: relative;
+  text-align: center;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
 
 @media (max-width: 1100px) {
   .services {
