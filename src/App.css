@@ -77,6 +77,26 @@
   }
 }
 
+/* Fade-in / slide-up otan to element mpainei sto viewport (blepe Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Ορατό μόνο σε screen readers */
 .visually-hidden {
   position: absolute;

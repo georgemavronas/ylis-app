@@ -1,10 +1,36 @@
+/* Typografia: serif gia titlous, Inter gia body — mono s' auti ti selida */
+.sd-hero,
+.sd-features,
+.sd-process,
+.sd-nav {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.sd-title,
+.sd-heading,
+.sd-nav-link strong {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
 .sd-hero {
-  padding-block: var(--section-y);
+  position: relative;
+  padding-block: calc(var(--section-y) * 1.15);
   padding-inline: var(--page-x);
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  overflow: hidden;
+}
+
+/* Apalo copper glow gia vathos, oxi epipedo xroma */
+.sd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 12%, rgba(184, 115, 51, 0.16), transparent 55%);
+  pointer-events: none;
 }
 
 .sd-hero-inner {
+  position: relative;
   width: 100%;
   max-width: var(--container-narrow);
   margin-inline: auto;
@@ -13,38 +39,65 @@
 .sd-back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--white);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: clamp(1.5rem, 3.4vw, 2.25rem);
+  transition: color 0.25s ease;
+}
+
+.sd-back-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .sd-back:hover {
+    color: var(--white);
+  }
+
+  .sd-back:hover .sd-back-arrow {
+    transform: translateX(-4px);
+  }
 }
 
 .sd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   font-size: var(--fs-eyebrow);
   font-weight: 700;
   color: var(--color-accent-hover);
-  margin-bottom: clamp(0.5rem, 1.4vw, 0.875rem);
+  margin-bottom: clamp(0.75rem, 1.8vw, 1.125rem);
+}
+
+.sd-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-accent-hover);
 }
 
 .sd-title {
+  font-weight: 700;
   font-size: var(--fs-h1);
-  font-weight: 800;
   line-height: 1.15;
   color: var(--white);
   text-wrap: balance;
-  margin-bottom: clamp(1rem, 2.4vw, 1.5rem);
+  margin-bottom: clamp(1.25rem, 2.8vw, 1.75rem);
 }
 
 .sd-intro {
   font-size: var(--fs-md);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.85);
-  max-width: 62ch;
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 65ch;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
 }
 
 .sd-cta {
@@ -52,20 +105,22 @@
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
-  padding: 0.875rem clamp(1.25rem, 3vw, 1.75rem);
+  padding: 1rem clamp(1.5rem, 3.4vw, 2.25rem);
   border-radius: 8px;
   font-size: var(--fs-sm);
   font-weight: 600;
   text-decoration: none;
   background-color: var(--color-accent);
   color: var(--white);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 10px 24px rgba(184, 115, 51, 0.3);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 @media (hover: hover) {
   .sd-cta:hover {
-    background-color: var(--color-accent-dark);
-    transform: translateY(-2px);
+    background-color: var(--color-accent-hover);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(184, 115, 51, 0.4);
   }
 }
 
@@ -89,11 +144,69 @@
   margin-inline: auto;
 }
 
+.sd-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--gap);
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.sd-detail {
+  min-width: 0;
+  background-color: var(--cream);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 4px;
+  padding: clamp(1rem, 2.2vw, 1.375rem) clamp(1.25rem, 2.6vw, 1.5rem);
+}
+
+.sd-detail-label {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.5rem;
+}
+
+.sd-detail p {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--gray-text);
+}
+
+.sd-detail {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .sd-detail:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
 .sd-heading {
+  position: relative;
   font-size: var(--fs-h2);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy);
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1.25rem, 2.6vw, 1.75rem);
+  text-align: center;
+}
+
+/* Kopertino accent line prin apo kathe entotita */
+.sd-heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
 }
 
 .sd-grid {
@@ -102,12 +215,63 @@
   gap: var(--gap);
 }
 
+/* Otan oi kartes einai 5, to auto-fit tis spaei 4 pano / 1 kato.
+   Me rita breakpoints pame kateutheian se 3 pano / 2 kato. */
+.sd-grid--five {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (min-width: 1600px) {
+  .sd-grid--five {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sd-grid--five {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .sd-grid--five {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sd-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
   background-color: var(--cream);
   border: 1px solid var(--gray-100);
   border-radius: 14px;
-  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  padding: clamp(1.5rem, 2.8vw, 2rem) clamp(1.25rem, 2.6vw, 1.75rem);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .sd-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-accent);
+  }
+}
+
+.sd-feature-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--amber-50);
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .sd-feature h3 {
@@ -120,8 +284,9 @@
 
 .sd-feature p {
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--gray-text);
+  text-align: left;
 }
 
 .sd-steps {
@@ -164,7 +329,7 @@
 
 .sd-step p {
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--gray-text);
 }
 
