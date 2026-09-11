@@ -19,7 +19,7 @@
   width: clamp(260px, 32vw, 460px);
   height: clamp(260px, 32vw, 460px);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(232, 118, 60, 0.16), transparent);
+  background: radial-gradient(closest-side, rgba(184, 115, 51, 0.16), transparent);
   pointer-events: none;
 }
 
@@ -66,7 +66,7 @@
 @media (hover: hover) {
   .whyus-reason:not(.whyus-reason--plain):hover {
     background-color: rgba(255, 255, 255, 0.07);
-    border-color: rgba(232, 118, 60, 0.4);
+    border-color: rgba(184, 115, 51, 0.4);
     transform: translateY(-3px);
   }
 }
@@ -78,7 +78,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background-color: rgba(232, 118, 60, 0.15);
+  background-color: rgba(184, 115, 51, 0.15);
   font-size: var(--fs-lg);
   margin-bottom: 12px;
 }

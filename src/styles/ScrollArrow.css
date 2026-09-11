@@ -11,7 +11,7 @@
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.95);
   color: var(--amber-600);
-  border: 1px solid rgba(232, 118, 60, 0.3);
+  border: 1px solid rgba(184, 115, 51, 0.3);
   box-shadow: var(--shadow-md);
   z-index: 5;
   animation: scrollArrowBounce 1.8s infinite;

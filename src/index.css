@@ -1,79 +1,85 @@
 /* ========================================
-   ΧΡΩΜΑΤΑ ΤΗΣ ΕΤΑΙΡΙΑΣ (CSS Variables)
+   Xromata tis etairias (CSS Variables)
    ======================================== */
 :root {
-  /*  Πορτοκαλί --- */
-  --amber-50:  #fdf3ea;
-  --amber-100: #f9dcc4;
-  --amber-300: #f0a361;
-  --amber-500: #e8763c;
-  --amber-600: #d05f22;
-  --amber-700: #ab4c17;
+  /* --- Primary — navy --- */
+  --color-primary:       #0F2A4A;
+  --color-primary-light: #1B3A5C;
+  --color-primary-dark:  #081B32;
 
-  /* --- Steel Navy / Μπλε  --- */
-  --navy-900: #142a44;
-  --navy-700: #1e3a5f;
-  --navy-500: #34506e;
-  --navy-300: #7488a0;
+  /* --- Accent --- */
+  --color-accent:       #B87333;
+  --color-accent-hover: #CD8B4E;
+  --color-accent-dark:  #8F5722;
 
-  /* --- Concrete: Ουδέτερα greys  --- */
-  --cream:     #fdf6ef;
-  --sand:      #f3ece2;
-  --gray-100:  #e7e1d8;
-  --gray-300:  #c9c1b6;
-  --gray-500:  #8a8177;
-  --gray-700:  #57534e;
-  --charcoal:  #2c2a28;
-  --white:     #ffffff;
-  --black:     #14110f;
+  /* --- Neutrals — gray --- */
+  --color-bg:         #FFFFFF;
+  --color-bg-light:   #F5F6F7;
+  --color-border:     #D6DAE0;
+  --color-text-muted: #6B7280;
+  --color-text-body:  #1F2933;
 
-  --success: #2e7d5b;
-  --warning: #e0a52c;
-  --danger:  #c0453b;
+  /* --- Semantic --- */
+  --color-success: #2E7D5B;
+  --color-warning: #E0A52C;
+  --color-danger:  #B23B3B;
 
-  --color-bg:       var(--cream);
-  --color-surface:  var(--white);
-  --color-primary:  var(--amber-500);
-  --color-secondary:var(--navy-700);
-  --color-heading:  var(--navy-900);
-  --color-text:     var(--gray-700);
-  --color-muted:    var(--gray-500);
-  --color-border:   var(--gray-100);
+  --color-surface: var(--color-bg);
+  --color-heading: var(--color-primary);
+  --color-text:    var(--color-text-body);
+  --color-muted:   var(--color-text-muted);
 
-  --shadow-sm: 0 2px 8px rgba(20, 42, 68, 0.08);
-  --shadow-md: 0 8px 20px rgba(20, 42, 68, 0.12);
-  --shadow-lg: 0 16px 40px rgba(20, 42, 68, 0.18);
+  --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.08);
+  --shadow-md: 0 8px 20px rgba(15, 42, 74, 0.12);
+  --shadow-lg: 0 16px 40px rgba(15, 42, 74, 0.18);
 
-  --orange:      var(--amber-500);
-  --orange-dark: var(--amber-600);
-  --navy:        var(--navy-700);
-  --gray-text:   var(--gray-500);
+  --white:     #FFFFFF;
+  --black:     var(--color-text-body);
+  --navy:        var(--color-primary);
+  --navy-900:    var(--color-primary-dark);
+  --navy-700:    var(--color-primary);
+  --navy-500:    var(--color-primary-light);
+  --navy-300:    #4E6C8C;
+  --cream:     var(--color-bg-light);
+  --sand:      var(--color-bg-light);
+  --gray-100:  var(--color-border);
+  --gray-300:  #B9C0C9;
+  --gray-500:  var(--color-text-muted);
+  --gray-700:  var(--color-text-body);
+  --charcoal:  var(--color-text-body);
+  --gray-text:   var(--color-text-muted);
+
+  --amber-50:  #F5E9DC;
+  --amber-100: #EAD5B8;
+  --amber-300: var(--color-accent-hover);
+  --amber-500: var(--color-accent);
+  --amber-600: var(--color-accent-dark);
+  --amber-700: #6E431A;
+
+  --orange:      var(--color-accent);
+  --orange-dark: var(--color-accent-dark);
+
+  --success: var(--color-success);
+  --danger:  var(--color-danger);
 
   /* ========================================
      RESPONSIVE LAYOUT TOKENS
-     Ένα σημείο ελέγχου για όλα τα breakpoints.
      ======================================== */
 
-  /* Ύψος navbar — το χρησιμοποιούν hero/services/anchors */
   --nav-h: 72px;
 
-  /* Οριζόντιο padding σελίδας: 20px σε κινητά -> 60px σε desktop */
   --page-x: clamp(1.25rem, 4.5vw, 3.75rem);
 
-  /* Κατακόρυφο padding ενότητας */
   --section-y: clamp(3rem, 6vw, 5rem);
 
-  /* Μέγιστα πλάτη περιεχομένου (για μεγάλες οθόνες) */
   --container: 1180px;
   --container-wide: 1440px;
   --container-narrow: 720px;
 
-  /* Αποστάσεις πλέγματος */
   --gap-sm: clamp(0.75rem, 1.2vw, 1rem);
   --gap:    clamp(1rem, 1.8vw, 1.5rem);
   --gap-lg: clamp(1.5rem, 3vw, 3rem);
 
-  /* ---- Fluid τυπογραφία: κλιμακώνεται ομαλά με το viewport ---- */
   --fs-eyebrow: clamp(0.6875rem, 0.66rem + 0.15vw, 0.8125rem);
   --fs-xs:      clamp(0.75rem, 0.72rem + 0.16vw, 0.875rem);
   --fs-sm:      clamp(0.8125rem, 0.78rem + 0.18vw, 0.9375rem);
@@ -84,11 +90,10 @@
   --fs-h2:      clamp(1.625rem, 1.25rem + 1.9vw, 2.5rem);
   --fs-h1:      clamp(2rem, 1.35rem + 3.1vw, 3.5rem);
 
-  /* Ελάχιστο μέγεθος στόχου αφής (WCAG) */
   --tap: 44px;
 }
 
-/* Πιο ψηλή navbar στις πολύ μεγάλες οθόνες */
+/* Pio psilο navbar se poli megales othones */
 @media (min-width: 1600px) {
   :root {
     --nav-h: 84px;
@@ -104,7 +109,7 @@
   }
 }
 
-/* Πιο χαμηλή navbar σε tablet / κινητά */
+/* Pio xamilο navbar se tablet / kinita */
 @media (max-width: 992px) {
   :root {
     --nav-h: 64px;
@@ -117,7 +122,7 @@
   }
 }
 
-/* Κινητά σε landscape: λιγότερο κατακόρυφο κενό */
+/* Kinita se landscape: ligotero katakorifo keno */
 @media (max-height: 480px) and (orientation: landscape) {
   :root {
     --nav-h: 56px;
@@ -134,12 +139,6 @@
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
-  /* Το offset για τη navbar δίνεται μέσω scroll-margin-top σε κάθε section
-     (.hero/.services/.whyus). Αν προστεθεί κι εδώ scroll-padding-top με την
-     ίδια τιμή, τα δύο offsets αθροίζονται κάτω από scroll-snap και το scroll
-     σταματά νωρίτερα απ' όσο πρέπει, αφήνοντας το προηγούμενο section να
-     προεξέχει κάτω απ' τη navbar. */
-  /* Να μην μεγαλώνει μόνο του το κείμενο σε iOS landscape */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -150,7 +149,7 @@ html {
   }
 }
 
-/* Το snap ενοχλεί και σε κοντές οθόνες (laptop σε landscape κινητό) */
+/* To snap enoxlei kai se kontes othones (laptop se landscape kinito) */
 @media (max-height: 700px) {
   html {
     scroll-snap-type: none;
@@ -159,17 +158,17 @@ html {
 
 body {
   font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-  background-color: var(--orange);
+  background-color: var(--color-bg);
   color: var(--color-text);
   font-size: var(--fs-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  /* Καμία οριζόντια κύλιση σε καμία συσκευή */
+  /* Kamia orizontia kilisi se kamia siskevi */
   overflow-x: hidden;
-  -webkit-tap-highlight-color: rgba(20, 42, 68, 0.12);
+  -webkit-tap-highlight-color: rgba(15, 42, 74, 0.12);
 }
 
-/* Media να μη ξεπερνούν ποτέ το container τους */
+/* Ta media na mi ksepernoun pote to container tous */
 img,
 svg,
 video,
@@ -182,12 +181,12 @@ video {
   height: auto;
 }
 
-/* Μεγάλες λέξεις (emails, URLs) να σπάνε αντί να προκαλούν overflow */
+/* Megales lexeis (emails, URLs) na spane anti na prokaloun overflow */
 h1, h2, h3, h4, p, a, li {
   overflow-wrap: break-word;
 }
 
-/* Ορατό focus για πλοήγηση με πληκτρολόγιο */
+/* Orato focus gia ploigisi me pliktrologio */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--amber-500);
@@ -195,7 +194,7 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-/* Κουμπί που χρησιμοποιείται σε πολλά σημεία */
+/* Koumpi pou xrisimopoieitai se polla simeia */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -221,14 +220,14 @@ button:focus-visible {
   }
 }
 
-/* Σε πολύ στενές οθόνες το κουμπί πιάνει όλο το πλάτος */
+/* Se poli stenes othones to koumpi pianei olo to platos */
 @media (max-width: 400px) {
   .btn {
     width: 100%;
   }
 }
 
-/* Σεβασμός στη ρύθμιση "λιγότερη κίνηση" του συστήματος */
+/* Sevasmos sti rythmisi "ligoteri kinisi" tou sistimatos */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
