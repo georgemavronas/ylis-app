@@ -20,6 +20,12 @@ function ServiceDetail() {
   const prev = services[(index - 1 + services.length) % services.length];
   const next = services[(index + 1) % services.length];
 
+  // Se 5 i 6 kartes to auto-fit spaei asximo (n-1 pano / 1 kato) se merikes
+  // othones. Ta modifiers auta bazoun rita breakpoints gia isorropimeno grid.
+  const gridModifier = { 5: " sd-grid--five", 6: " sd-grid--six" }[
+    service.features.length
+  ] || "";
+
   return (
     <>
       <section className="sd-hero">
@@ -53,11 +59,7 @@ function ServiceDetail() {
               </div>
             )}
             <h2 className="sd-heading">Τι περιλαμβάνει</h2>
-            <div
-              className={
-                service.features.length === 5 ? "sd-grid sd-grid--five" : "sd-grid"
-              }
-            >
+            <div className={`sd-grid${gridModifier}`}>
               {service.features.map((feature) => (
                 <div className="sd-feature" key={feature.title}>
                   <span className="sd-feature-check" aria-hidden="true">
