@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { services } from "../data/services";
 import Reveal from "./Reveal";
@@ -7,10 +6,6 @@ import "../styles/ServiceDetail.css";
 function ServiceDetail() {
   const { slug } = useParams();
   const index = services.findIndex((item) => item.slug === slug);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [slug]);
 
   if (index === -1) {
     return <Navigate to="/services" replace />;

@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import Services from "./components/Services";
@@ -12,6 +13,7 @@ import "./App.css";
 function App() {
   return (
     <div className="app">
+      <ScrollToTop />
       <Navbar />
       <main className="app-main">
         <Routes>
