@@ -67,7 +67,7 @@
      RESPONSIVE LAYOUT TOKENS
      ======================================== */
 
-  --nav-h: 100px;
+  --nav-h: 112px;
 
   --page-x: clamp(1.25rem, 4.5vw, 3.75rem);
 
@@ -94,10 +94,9 @@
   --tap: 44px;
 }
 
-/* Pio psilο navbar se poli megales othones */
+/* Pio fardi container se poli megales othones */
 @media (min-width: 1600px) {
   :root {
-    --nav-h: 84px;
     --container: 1320px;
     --container-wide: 1600px;
   }
