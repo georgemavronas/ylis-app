@@ -10,14 +10,6 @@ const footerColumns = [
       to: `/services/${service.slug}`,
     })),
   },
-  {
-    heading: "Εταιρία",
-    links: [
-      { label: "Σχετικά", to: "/about" },
-      { label: "Υπηρεσίες", to: "/services" },
-      { label: "Επικοινωνία", to: "/contact" },
-    ],
-  },
 ];
 
 const socials = [
