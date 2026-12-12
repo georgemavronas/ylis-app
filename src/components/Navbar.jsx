@@ -15,7 +15,7 @@ function Navbar() {
     <header className="navbar">
       {/* Logo */}
       <Link to="/" className="navbar-logo">
-        <img src="/ylis_main_logo.svg" alt="YLIS" className="navbar-logo-img" />
+        <img src={`${import.meta.env.BASE_URL}ylis_main_logo.svg`} alt="YLIS" className="navbar-logo-img" />
       </Link>
 
       <nav className={menuOpen ? "navbar-links open" : "navbar-links"}>

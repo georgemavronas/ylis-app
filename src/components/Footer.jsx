@@ -31,7 +31,7 @@ function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <span className="footer-logo-badge">
-            <img src="/ylis_main_logo.svg" alt="YLIS" className="footer-logo" />
+            <img src={`${import.meta.env.BASE_URL}ylis_main_logo.svg`} alt="YLIS" className="footer-logo" />
           </span>
           <p className="footer-tagline">
             Χτίζουμε κτίρια και υποδομές με ακρίβεια, αξιοπιστία και σεβασμό

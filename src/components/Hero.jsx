@@ -65,7 +65,7 @@ function Hero() {
 
         <div className="hero-image-wrapper">
           <img
-            src="/construction_timelapse_762F00.svg"
+            src={`${import.meta.env.BASE_URL}construction_timelapse_762F00.svg`}
             alt="Σύγχρονο κτίριο της YLIS"
             className="hero-image"
           />
