@@ -26,8 +26,7 @@ function Footer() {
             <img src={`${import.meta.env.BASE_URL}ylis_main_logo.svg`} alt="YLIS" className="footer-logo" />
           </span>
           <p className="footer-tagline">
-            Χτίζουμε κτίρια και υποδομές με ακρίβεια, αξιοπιστία και σεβασμό
-            στον χρόνο σας.
+            Χτίζουμε κτίρια και υποδομές με ακρίβεια και αξιοπιστία.
           </p>
           <div className="footer-social">
             {socials.map((social) => (

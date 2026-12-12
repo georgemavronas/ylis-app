@@ -9,7 +9,7 @@
   padding-inline: var(--page-x);
   color: var(--white);
   overflow: hidden;
-  height: 750px;
+  min-height: 750px;
 }
 
 .whyus-header {

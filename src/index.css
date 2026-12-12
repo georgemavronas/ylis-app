@@ -112,13 +112,7 @@
 /* Pio xamilο navbar se tablet / kinita */
 @media (max-width: 992px) {
   :root {
-    --nav-h: 64px;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --nav-h: 58px;
+    --nav-h: 80px;
   }
 }
 

@@ -24,15 +24,8 @@
 }
 
 .navbar-logo-img {
-  height: 80px;
+  height: calc(var(--nav-h) - 12px); /* panta xoraei sto navbar */
   width: auto;
-}
-
-/* Desktop: megalytero logo, oso xoraei sto navbar */
-@media (min-width: 993px) {
-  .navbar-logo-img {
-    height: calc(var(--nav-h) - 12px);
-  }
 }
 
 /* --- Links --- */
