@@ -21,20 +21,17 @@ const footerColumns = [
 ];
 
 const socials = [
-  { label: "Facebook", href: "#" },
-  { label: "Instagram", href: "#" },
   { label: "LinkedIn", href: "#" },
 ];
 
 function Footer() {
-  const year = new Date().getFullYear();
 
   return (
     <footer className="footer" id="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
           <span className="footer-logo-badge">
-            <img src="/logo.png" alt="YLIS" className="footer-logo" />
+            <img src="/ylis_main_logo.svg" alt="YLIS" className="footer-logo" />
           </span>
           <p className="footer-tagline">
             Χτίζουμε κτίρια και υποδομές με ακρίβεια, αξιοπιστία και σεβασμό
@@ -42,7 +39,11 @@ function Footer() {
           </p>
           <div className="footer-social">
             {socials.map((social) => (
-              <a key={social.label} href={social.href} className="footer-social-link">
+              <a
+                key={social.label}
+                href={social.href}
+                className="footer-social-link"
+              >
                 {social.label}
               </a>
             ))}
@@ -65,19 +66,20 @@ function Footer() {
         <div className="footer-col">
           <h4>Επικοινωνία</h4>
           <ul className="footer-contact">
-            <li>ΔΙΕΥΘΥΝΗΗΗ</li>
+            <li>Πλαστήρα Νικόλαου 24<br/> Νέα Σμύρνη Αττική 17121</li>
+
             <li>
-              <a href="tel:ΤΗΛΕΦΩΝΟΟΟ">ΤΗΛΕΦΩΝΟΟΟ</a>
+              <a href="tel:2103000235">2103000235</a>
             </li>
             <li>
-              <a href="mailto:EMAIL@ylis.gr">EMAIL@ylis.gr</a>
+              <a href="mailto:info@ylis.gr">info@ylis.gr</a>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {year} YLIS. Με επιφύλαξη παντός δικαιώματος.</p>
+        <p>© 2026 YLIS. Με επιφύλαξη παντός δικαιώματος.</p>
       </div>
     </footer>
   );

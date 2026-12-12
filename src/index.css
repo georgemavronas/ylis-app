@@ -3,18 +3,18 @@
    ======================================== */
 :root {
   /* --- Primary — navy --- */
-  --color-primary:       #0F2A4A;
-  --color-primary-light: #1B3A5C;
-  --color-primary-dark:  #081B32;
+  --color-primary:       #762F00 ;
+  --color-primary-light: #be7600;
+  --color-primary-dark:  #4d2400;
 
   /* --- Accent --- */
-  --color-accent:       #B87333;
-  --color-accent-hover: #CD8B4E;
-  --color-accent-dark:  #8F5722;
+  --color-accent:       #FFC85A ;
+  --color-accent-hover: #FFDC9B;
+  --color-accent-dark:  #56351e;
 
   /* --- Neutrals — gray --- */
-  --color-bg:         #FFFFFF;
-  --color-bg-light:   #F5F6F7;
+  --color-bg:         #DDBB9D ;
+  --color-bg-light:   #F7F0E7;
   --color-border:     #D6DAE0;
   --color-text-muted: #6B7280;
   --color-text-body:  #1F2933;
@@ -26,6 +26,7 @@
 
   --color-surface: var(--color-bg);
   --color-heading: var(--color-primary);
+  --color-heading-grey: #F5F6F0;
   --color-text:    var(--color-text-body);
   --color-muted:   var(--color-text-muted);
 
@@ -33,7 +34,7 @@
   --shadow-md: 0 8px 20px rgba(15, 42, 74, 0.12);
   --shadow-lg: 0 16px 40px rgba(15, 42, 74, 0.18);
 
-  --white:     #FFFFFF;
+  --white:     #ffffff;
   --black:     var(--color-text-body);
   --navy:        var(--color-primary);
   --navy-900:    var(--color-primary-dark);
@@ -66,7 +67,7 @@
      RESPONSIVE LAYOUT TOKENS
      ======================================== */
 
-  --nav-h: 72px;
+  --nav-h: 100px;
 
   --page-x: clamp(1.25rem, 4.5vw, 3.75rem);
 

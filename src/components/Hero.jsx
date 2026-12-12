@@ -41,7 +41,6 @@ function Hero() {
     <section className="hero">
       <div className="hero-main">
         <div className="hero-content">
-          <p className="hero-eyebrow">Ακίνητα &amp; Κατασκευές</p>
 
           <h1 className="hero-title">
             Χτίζουμε ακίνητα
@@ -66,16 +65,16 @@ function Hero() {
 
         <div className="hero-image-wrapper">
           <img
-            src="/building.svg"
+            src="/construction_timelapse_762F00.svg"
             alt="Σύγχρονο κτίριο της YLIS"
             className="hero-image"
           />
         </div>
 
-        <ScrollArrow to="#services" label="Μετάβαση στις υπηρεσίες" />
+        <ScrollArrow to="#about" label="Μετάβαση στις υπηρεσίες" />
       </div>
 
-      <div className="hero-highlights">
+      {/* <div className="hero-highlights">
         {highlights.map((item) => (
           <div className="hero-highlight" key={item.title}>
             <span className="hero-highlight-icon">{item.icon}</span>
@@ -85,7 +84,7 @@ function Hero() {
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

@@ -6,20 +6,8 @@
   min-height: calc(100svh - var(--nav-h)); 
   scroll-snap-align: start;
   scroll-margin-top: var(--nav-h);
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: var(--color-bg);
   overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  top: clamp(-180px, -14vw, -90px);
-  left: clamp(-140px, -11vw, -70px);
-  width: clamp(260px, 34vw, 480px);
-  height: clamp(260px, 34vw, 480px);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.14), transparent);
-  pointer-events: none;
 }
 
 .hero-main {
@@ -40,23 +28,14 @@
   padding-inline-end: clamp(1.25rem, 4vw, 4rem);
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  align-self: flex-start;
-  max-width: 100%;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: var(--fs-eyebrow);
-  font-weight: 700;
-  color: var(--color-accent-hover);
-  background-color: rgba(255, 255, 255, 0.35);
-  padding: 8px clamp(0.75rem, 2vw, 1rem);
-  border-radius: 999px;
-  margin-bottom: clamp(0.875rem, 2vw, 1.375rem);
+.hero-logo{
+  margin-right: auto;
+  margin-bottom: 48px;
+  height: 200px;
 }
 
 .hero-title {
-  color: var(--white);
+  color: var(--color-primary);
   font-size: var(--fs-h1);
   font-weight: 800;
   line-height: 1.15;
@@ -65,7 +44,7 @@
 }
 
 .hero-subtitle {
-  color: var(--white);
+  color: var(--color-primary-dark);
   font-size: var(--fs-md);
   line-height: 1.6;
   max-width: 46ch;
@@ -94,19 +73,19 @@
 }
 
 .hero-btn-primary {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: var(--white);
 }
 
 .hero-btn-secondary {
   background-color: transparent;
-  color: var(--white);
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: var(--color-primary-dark);
+  border: 1.5px solid var(--color-primary-dark);
 }
 
 @media (hover: hover) {
   .hero-btn-primary:hover {
-    background-color: var(--color-accent-dark);
+    background-color: var(--color-accent-hover);
     transform: translateY(-2px);
   }
 
@@ -130,7 +109,10 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  margin-top: 80px;
+  scale: 1.5;
+  object-fit: contain;
+  margin-left: 40px;
 }
 
 .hero-highlights {

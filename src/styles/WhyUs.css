@@ -4,23 +4,12 @@
   flex-direction: column;
   justify-content: center;
   scroll-margin-top: var(--nav-h);
-  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy) 55%, var(--navy-500) 140%);
+  background: var(--cream);
   padding-block: var(--section-y);
   padding-inline: var(--page-x);
   color: var(--white);
   overflow: hidden;
-}
-
-.whyus::before {
-  content: "";
-  position: absolute;
-  bottom: clamp(-200px, -15vw, -100px);
-  left: clamp(-160px, -12vw, -80px);
-  width: clamp(260px, 32vw, 460px);
-  height: clamp(260px, 32vw, 460px);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(184, 115, 51, 0.16), transparent);
-  pointer-events: none;
+  height: 750px;
 }
 
 .whyus-header {

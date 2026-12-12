@@ -6,7 +6,6 @@ function Home() {
   return (
     <>
       <Hero />
-      <Services variant="home" />
       <WhyUs variant="home" />
     </>
   );

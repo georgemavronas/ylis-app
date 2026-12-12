@@ -9,7 +9,7 @@
   width: 100%;
   height: var(--nav-h);
   padding-inline: max(var(--page-x), (100% - var(--container-wide)) / 2);
-  background-color: var(--white);
+  background-color: var(--color-primary);
   box-shadow: 0 2px 12px rgba(15, 42, 74, 0.08);
 }
 
@@ -20,11 +20,13 @@
   gap: 8px;
   flex-shrink: 0;
   text-decoration: none;
+  
 }
 
 .navbar-logo-img {
   height: clamp(28px, 4.5vw, 44px);
   width: auto;
+  height: 80px;
 }
 
 /* --- Links --- */
@@ -36,7 +38,7 @@
 
 .navbar-link {
   position: relative; /* gia tin ypogrammisi apo kato */
-  color: var(--navy);
+  color: var(--white);
   text-decoration: none;
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -51,7 +53,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background-color: var(--orange);
+  background-color: var(--color-accent);
   transition: width 0.25s;
 }
 
@@ -79,7 +81,7 @@
   display: block;
   width: 100%;
   height: 3px;
-  background-color: var(--navy);
+  background-color: var(--color-accent);
   border-radius: 2px;
   transition: transform 0.3s, opacity 0.3s;
 }
@@ -110,7 +112,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background-color: var(--white);
+    background-color: var(--color-accent);
     box-shadow: 0 10px 20px rgba(15, 42, 74, 0.12);
     max-height: 0;
     overflow: hidden;
@@ -132,7 +134,8 @@
     padding: 14px var(--page-x);
     font-size: var(--fs-base);
     white-space: normal;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--color-primary);
+    color: var(--color-primary);
   }
 
   .navbar-link:last-child {
@@ -147,6 +150,5 @@
 @media (max-width: 992px) and (max-height: 480px) and (orientation: landscape) {
   .navbar-link {
     min-height: 40px;
-    padding-block: 8px;
   }
 }

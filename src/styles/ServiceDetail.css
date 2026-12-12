@@ -16,23 +16,14 @@
   position: relative;
   padding-block: calc(var(--section-y) * 1.15);
   padding-inline: var(--page-x);
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: var(--color-primary-dark);
   overflow: hidden;
-}
-
-/* Apalo copper glow gia vathos, oxi epipedo xroma */
-.sd-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 88% 12%, rgba(184, 115, 51, 0.16), transparent 55%);
-  pointer-events: none;
 }
 
 .sd-hero-inner {
   position: relative;
   width: 100%;
-  max-width: var(--container-narrow);
+  max-width: var(--container);
   margin-inline: auto;
 }
 
@@ -87,7 +78,7 @@
   font-weight: 700;
   font-size: var(--fs-h1);
   line-height: 1.15;
-  color: var(--white);
+  color: var(--color-primary);
   text-wrap: balance;
   margin-bottom: clamp(1.25rem, 2.8vw, 1.75rem);
 }
@@ -95,8 +86,8 @@
 .sd-intro {
   font-size: var(--fs-md);
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.82);
-  max-width: 65ch;
+  color: var(--white);
+  max-width: 100%;
   margin-bottom: clamp(2rem, 4vw, 2.75rem);
 }
 
@@ -221,13 +212,7 @@
 
 @media (max-width: 900px) {
   .sd-grid--five {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .sd-grid--five {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 }
 
