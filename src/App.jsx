@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import Splash from "./components/Splash";
 import ScrollToTop from "./components/ScrollToTop";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
@@ -13,6 +14,7 @@ import "./App.css";
 function App() {
   return (
     <div className="app">
+      <Splash />
       <ScrollToTop />
       <Navbar />
       <main className="app-main">
