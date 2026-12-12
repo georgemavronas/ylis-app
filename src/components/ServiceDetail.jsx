@@ -34,9 +34,6 @@ function ServiceDetail() {
           </p>
           <h1 className="sd-title">{service.title}</h1>
           <p className="sd-intro">{service.longIntro}</p>
-          <Link to="/contact" className="sd-cta">
-            Ζήτησε προσφορά
-          </Link>
         </div>
       </section>
 
