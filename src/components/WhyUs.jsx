@@ -74,7 +74,7 @@ function WhyUs({ variant = "page" }) {
           μαζί σας.
         </p>
         <Link to="/contact" className="btn">
-          Ζήτησε προσφορά
+          Επικοινωνήστε μαζί μας
         </Link>
       </div>
     </section>
