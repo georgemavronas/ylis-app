@@ -1,11 +1,9 @@
 import "../styles/Contact.css";
 
-const contactInfo = [
-  { icon: "📞", label: "Τηλέφωνο", value: "ΤΗΛΕΦΩΝΟΟΟ", href: "tel:ΤΗΛΕΦΩΝΟΟΟ" },
-  { icon: "✉️", label: "Email", value: "EMAIL@ylis.gr", href: "mailto:EMAIL@ylis.gr" },
-  { icon: "📍", label: "Διεύθυνση", value: "ΔΙΕΥΘΥΝΗΗΗ", href: null },
-  { icon: "🕘", label: "Ώρες λειτουργίας", value: "Δευ - Παρ: 08:00 - 17:00", href: null },
-];
+const mapUrl =
+  "https://www.google.com/maps?q=" +
+  encodeURIComponent("Πλαστήρα Νικολάου 24, Νέα Σμύρνη 17121") +
+  "&output=embed";
 
 function Contact() {
   return (
@@ -19,33 +17,46 @@ function Contact() {
         </p>
       </section>
 
-      <section className="contact-details">
-        <div className="contact-grid">
-          {contactInfo.map((item) => {
-            const CardTag = item.href ? "a" : "div";
-            return (
-              <CardTag
-                key={item.label}
-                {...(item.href ? { href: item.href } : {})}
-                className="contact-card"
-              >
-                <span className="contact-card-icon">{item.icon}</span>
-                <p className="contact-card-label">{item.label}</p>
-                <p className="contact-card-value">{item.value}</p>
-              </CardTag>
-            );
-          })}
-        </div>
-      </section>
+      <section className="contact-main">
+        <div className="contact-layout">
+          <dl className="contact-list">
+            <div className="contact-item">
+              <dt>Τηλέφωνο</dt>
+              <dd>
+                <a href="tel:+302103000235">2103000235</a>
+              </dd>
+            </div>
 
-      <section className="contact-map">
-        <iframe
-          className="contact-map-frame"
-          src="https://www.google.com/maps?q=Athens%2C%20Greece&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Χάρτης τοποθεσίας YLIS"
-        />
+            <div className="contact-item">
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:info@ylis.gr">info@ylis.gr</a>
+              </dd>
+            </div>
+
+            <div className="contact-item">
+              <dt>Διεύθυνση</dt>
+              <dd>
+                Πλαστήρα Νικόλαου 24
+                <br />
+                Νέα Σμύρνη Αττική 17121
+              </dd>
+            </div>
+
+            <div className="contact-item">
+              <dt>Ώρες λειτουργίας</dt>
+              <dd>Δευ - Παρ: 08:00 - 17:00</dd>
+            </div>
+          </dl>
+
+          <iframe
+            className="contact-map"
+            src={mapUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Χάρτης τοποθεσίας YLIS"
+          />
+        </div>
       </section>
     </>
   );

@@ -69,7 +69,8 @@
 
   --nav-h: 112px;
 
-  --page-x: clamp(1.25rem, 4.5vw, 3.75rem);
+  /* to env(...) krataei to periexomeno ekso apo to notch (iPhone sto plai) */
+  --page-x: max(clamp(1.25rem, 4.5vw, 3.75rem), env(safe-area-inset-left), env(safe-area-inset-right));
 
   --section-y: clamp(3rem, 6vw, 5rem);
 
@@ -81,7 +82,7 @@
   --gap:    clamp(1rem, 1.8vw, 1.5rem);
   --gap-lg: clamp(1.5rem, 3vw, 3rem);
 
-  --fs-eyebrow: clamp(0.6875rem, 0.66rem + 0.15vw, 0.8125rem);
+  --fs-eyebrow: clamp(0.75rem, 0.66rem + 0.15vw, 0.8125rem);
   --fs-xs:      clamp(0.75rem, 0.72rem + 0.16vw, 0.875rem);
   --fs-sm:      clamp(0.8125rem, 0.78rem + 0.18vw, 0.9375rem);
   --fs-base:    clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
